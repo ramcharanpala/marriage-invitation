@@ -47,48 +47,59 @@ export default function MainInvitationCard({
     return () => clearInterval(interval);
   }, []);
 
-  // Function to launch live turn-by-turn voice navigation with real-time GPS tracking
+  // Function to launch live turn-by-turn navigation with real-time GPS tracking
   const handleOpenDirections = (e) => {
     if (e) e.preventDefault();
-    const venueAddress = "Dr. K.S. Raju Function Hall, Kumudavalli Road, Bhimavaram";
-    const destinationQuery = encodeURIComponent(venueAddress);
-    
-    const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
-    const isIOS = typeof navigator !== 'undefined' && /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const destinationAddress = "Dr. K.S. Raju Function Hall, near Market Yard, Kumudavalli Road, Bhimavaram - 1";
+    const destinationQuery = encodeURIComponent(destinationAddress);
+    const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destinationQuery}&travelmode=driving`;
 
-    if (isAndroid) {
-      window.location.href = `google.navigation:q=${destinationQuery}&mode=d`;
-      setTimeout(() => {
-        window.open(`https://www.google.com/maps/dir/?api=1&destination=${destinationQuery}&travelmode=driving&dir_action=navigate`, '_blank');
-      }, 600);
-      return;
-    }
-
-    if (isIOS) {
-      window.open(`https://maps.apple.com/?daddr=${destinationQuery}&dirflg=d`, '_blank');
-      return;
-    }
-
-    if (navigator.geolocation) {
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
-          const directUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destinationQuery}&travelmode=driving&dir_action=navigate`;
+          const directUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destinationQuery}&travelmode=driving`;
           window.open(directUrl, '_blank', 'noopener,noreferrer');
         },
-        () => {
-          const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destinationQuery}&travelmode=driving&dir_action=navigate`;
+        (error) => {
+          alert("దయచేసి location access ఇవ్వండి, function hall కి route చూపించడానికి");
           window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
         },
-        { timeout: 4000, enableHighAccuracy: true }
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
       );
     } else {
-      const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destinationQuery}&travelmode=driving&dir_action=navigate`;
+      alert("దయచేసి location access ఇవ్వండి, function hall కి route చూపించడానికి");
       window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
-  const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Dr. K.S. Raju Function Hall, Kumudavalli Road, Bhimavaram")}&travelmode=driving&dir_action=navigate`;
+  const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Dr. K.S. Raju Function Hall, near Market Yard, Kumudavalli Road, Bhimavaram - 1")}&travelmode=driving`;
+
+  // Function to launch live navigation to Home / Balepalli Residence
+  const handleOpenHomeDirections = (e) => {
+    if (e) e.preventDefault();
+    const destinationAddress = "Balepalli, Veeravasaram Mandalam";
+    const destinationQuery = encodeURIComponent(destinationAddress);
+    const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${destinationQuery}&travelmode=driving`;
+
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          const directUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destinationQuery}&travelmode=driving`;
+          window.open(directUrl, '_blank', 'noopener,noreferrer');
+        },
+        (error) => {
+          alert("దయచేసి location access ఇవ్వండి, ఇంటికి route చూపించడానికి");
+          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+      );
+    } else {
+      alert("దయచేసి location access ఇవ్వండి, ఇంటికి route చూపించడానికి");
+      window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
 
   return (
     <div className="relative min-h-screen w-full bg-mandala-pattern py-8 px-4 sm:px-6 flex flex-col items-center animate-fade-in">
@@ -254,11 +265,12 @@ export default function MainInvitationCard({
               </p>
             </div>
             <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Balepalli, Veeravasaram")}&travelmode=driving&dir_action=navigate`}
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Balepalli, Veeravasaram Mandalam")}&travelmode=driving`}
+              onClick={handleOpenHomeDirections}
               target="_blank"
               rel="noreferrer"
               title="Start Navigation to Balepalli Residence"
-              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#AA771C] text-[#FAF6F0] text-xs font-bold flex items-center gap-1 hover:opacity-90 shadow-sm whitespace-nowrap"
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#AA771C] text-[#FAF6F0] text-xs font-bold flex items-center gap-1 hover:opacity-90 shadow-sm whitespace-nowrap cursor-pointer"
             >
               <MapPin className="w-4 h-4" /> స్వగృహం దారి 📍
             </a>
@@ -390,7 +402,7 @@ export default function MainInvitationCard({
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent("Dr. K.S. Raju Function Hall, Kumudavalli Road, Bhimavaram")}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent("Dr. K.S. Raju Function Hall, near Market Yard, Kumudavalli Road, Bhimavaram - 1")}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
             />
             {/* Live GPS Badge Overlay */}
             <div className="absolute top-2 left-2 bg-[#800020]/90 text-[#FBF5B7] px-3 py-1 rounded-full text-[10px] font-bold tracking-wider flex items-center gap-1.5 backdrop-blur-sm border border-[#D4AF37]/60 shadow-sm">
