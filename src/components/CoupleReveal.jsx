@@ -76,7 +76,7 @@ export default function CoupleReveal({
           {/* Parents Information */}
           <div className="w-full bg-[#FAF6F0]/80 p-3 rounded-2xl border border-[#D4AF37]/30 my-2 text-xs sm:text-sm text-[#3B2A1A] space-y-1 text-center">
             <p className="font-semibold text-[#800020]">
-              <span className="text-[#AA771C]">వధువు:</span> శ్రీ పాల వెంకటాచలం - శ్రీమతి జయలక్ష్మి గారి కుమార్తె
+              <span className="text-[#AA771C]">వధువు:</span> శ్రీ పాలా వెంకటాచలం - శ్రీమతి జయలక్ష్మి గారి కుమార్తె
             </p>
             <p className="font-semibold text-[#800020]">
               <span className="text-[#AA771C]">వరుడు:</span> శ్రీ దూనబోయిన వెంకటేశ్వరరావు - శ్రీమతి నాగ లీలా వరలక్ష్మి గారి కుమారుడు

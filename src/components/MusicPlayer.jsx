@@ -7,7 +7,7 @@ import musicSrc from '../assets/wedding_music.mp3';
  * Plays Indian wedding instrumental music automatically on load.
  * Features a subtle top-right Mute/Unmute toggle button for guest control.
  */
-export default function MusicPlayer() {
+export default function MusicPlayer({ isAutoPlayAttempt }) {
   const [isMuted, setIsMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const audioRef = useRef(null);

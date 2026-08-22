@@ -161,7 +161,7 @@ export default function MainInvitationCard({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm">
             <div className="p-3 bg-[#FFFDF9] rounded-xl border border-[#D4AF37]/30 space-y-1">
               <p className="text-[#AA771C] font-bold text-xs uppercase">వధువు తల్లిదండ్రులు:</p>
-              <p className="font-bold text-[#3B2A1A]">శ్రీ పాల వెంకటాచలం</p>
+              <p className="font-bold text-[#3B2A1A]">శ్రీ పాలా వెంకటాచలం</p>
               <p className="text-[#800020] font-semibold">శ్రీమతి జయలక్ష్మి దంపతులు</p>
             </div>
             <div className="p-3 bg-[#FFFDF9] rounded-xl border border-[#D4AF37]/30 space-y-1">
